@@ -1,0 +1,179 @@
+PASS                      alu 0 00000022
+PASS                      alu 1 8000001f
+PASS                      alu 2 00000000
+PASS                      alu 3 7ffffffe
+PASS                      alu 4 80000000
+PASS                      alu 5 80000005
+PASS                      alu 6 ffffffe0
+PASS                      alu 7 7fffffe1
+PASS                      alu 8 fffffffe
+PASS                      alu 9 80000000
+PASS                      alu 10 80000000
+PASS                      alu 11 7ffffffd
+PASS                      alu 12 00000001
+PASS                      alu 13 00000000
+PASS                      alu 14 00000001
+PASS                      alu 15 7fffffff
+PASS                      alu 16 00000000
+PASS                      alu 17 00000000
+PASS                      alu 18 00000021
+PASS                      alu 19 8000001f
+PASS                      alu 20 ffffffff
+PASS                      alu 21 ffffffff
+PASS                      alu 22 80000000
+PASS                      alu 23 80000005
+PASS                      alu 24 00000020
+PASS                      alu 25 8000001f
+PASS                      alu 26 fffffffe
+PASS                      alu 27 80000000
+PASS                      alu 28 80000000
+PASS                      alu 29 80000005
+PASS                      alu 30 00000002
+PASS                      alu 31 00000000
+PASS                      alu 32 fffffffe
+PASS                      alu 33 80000000
+PASS                      alu 34 00000000
+PASS                      alu 35 00000010
+PASS                      alu 36 00000000
+PASS                      alu 37 00000001
+PASS                      alu 38 7fffffff
+PASS                      alu 39 00000000
+PASS                      alu 40 00000000
+PASS                      alu 41 08000000
+PASS                      alu 42 00000000
+PASS                      alu 43 ffffffff
+PASS                      alu 44 ffffffff
+PASS                      alu 45 00000000
+PASS                      alu 46 00000000
+PASS                      alu 47 f8000000
+PASS                      alu 48 00000001
+PASS                      alu 49 00000001
+PASS                      alu 50 00000001
+PASS                      alu 51 00000000
+PASS                      alu 52 00000000
+PASS                      alu 53 00000001
+PASS                      alu 54 00000001
+PASS                      alu 55 00000000
+PASS                      alu 56 00000000
+PASS                      alu 57 00000001
+PASS                      alu 58 00000001
+PASS                      alu 59 00000000
+PASS                      alu 60 00000021
+PASS                      alu 61 0000001f
+PASS                      alu 62 00000001
+PASS                      alu 63 ffffffff
+PASS                      alu 64 80000000
+PASS                      alu 65 00000004
+PASS                      alu 66 00000000
+PASS                      alu 67 00000000
+PASS                      alu 68 00000000
+PASS                      alu 69 00000000
+PASS                      alu 70 00000000
+PASS                      alu 71 00000000
+PASS                      alu 72 00000000
+PASS                      alu 73 00000000
+PASS                      alu 74 00000000
+PASS                      alu 75 00000000
+PASS                      alu 76 00000000
+PASS                      alu 77 00000000
+PASS                      alu 78 00000000
+PASS                      alu 79 00000000
+PASS                      alu 80 00000000
+PASS                      alu 81 00000000
+PASS                      alu 82 00000000
+PASS                      alu 83 00000000
+PASS                      alu 84 00000000
+PASS                      alu 85 00000000
+PASS                      alu 86 00000000
+PASS                      alu 87 00000000
+PASS                      alu 88 00000000
+PASS                      alu 89 00000000
+PASS                      alu 90 00000000
+PASS                      alu 91 00000000
+PASS                      alu 92 00000000
+PASS                      alu 93 00000000
+PASS                      alu 94 00000000
+PASS                      alu 95 00000000
+PASS                     pc+4 96 00000044
+PASS                    pc-32 96 00000020
+PASS                     mux2 0 00000008
+PASS                  mux2 W5 0 00000008
+PASS                     mux4 0 00000008
+PASS                  mux4 W5 0 00000008
+PASS                     mux2 1 00000009
+PASS                  mux2 W5 1 00000009
+PASS                     mux4 1 00000009
+PASS                  mux4 W5 1 00000009
+PASS                     mux2 2 00000008
+PASS                  mux2 W5 2 00000008
+PASS                     mux4 2 0000000a
+PASS                  mux4 W5 2 0000000a
+PASS                     mux2 3 00000009
+PASS                  mux2 W5 3 00000009
+PASS                     mux4 3 0000000b
+PASS                  mux4 W5 3 0000000b
+PASS                        I 4 fffffffd
+PASS                        S 4 fffffffc
+PASS                        B 4 fffffff8
+PASS                        U 4 abcd0000
+PASS                        J 4 fffffffc
+PASS                       J+ 4 00000010
+PASS             reset vector 4 00001000
+PASS                  reset x 0 00000000
+PASS                  reset x 1 00000000
+PASS                  reset x 2 00000000
+PASS                  reset x 3 00000000
+PASS                  reset x 4 00000000
+PASS                  reset x 5 00000000
+PASS                  reset x 6 00000000
+PASS                  reset x 7 00000000
+PASS                  reset x 8 00000000
+PASS                  reset x 9 00000000
+PASS                  reset x 10 00000000
+PASS                  reset x 11 00000000
+PASS                  reset x 12 00000000
+PASS                  reset x 13 00000000
+PASS                  reset x 14 00000000
+PASS                  reset x 15 00000000
+PASS                  reset x 16 00000000
+PASS                  reset x 17 00000000
+PASS                  reset x 18 00000000
+PASS                  reset x 19 00000000
+PASS                  reset x 20 00000000
+PASS                  reset x 21 00000000
+PASS                  reset x 22 00000000
+PASS                  reset x 23 00000000
+PASS                  reset x 24 00000000
+PASS                  reset x 25 00000000
+PASS                  reset x 26 00000000
+PASS                  reset x 27 00000000
+PASS                  reset x 28 00000000
+PASS                  reset x 29 00000000
+PASS                  reset x 30 00000000
+PASS                  reset x 31 00000000
+PASS                   old x5 32 00000000
+PASS                   new x5 32 0000002a
+PASS               PC capture 32 00000058
+PASS                  read x0 32 00000000
+PASS              physical x0 32 00000000
+PASS              second port 32 0000002a
+PASS                    fetch 32 00500093
+PASS                    fetch 32 00c00113
+PASS                    fetch 32 002081b3
+PASS                    fetch 32 40110233
+PASS                    fetch 32 0041a2b3
+PASS                    fetch 32 fe0008e3
+PASS               aliased PC 32 00500093
+PASS               clear word 0 00000000
+PASS               clear word 1 00000000
+PASS               clear word 2 00000000
+PASS               clear word 3 00000000
+PASS               clear word 4 00000000
+PASS               clear word 5 00000000
+PASS               clear word 6 00000000
+PASS               clear word 7 00000000
+PASS                       SW 8 aabbccdd
+PASS                SB lane 1 8 aabbeedd
+PASS                  SH high 8 1234eedd
+PASS                 disabled 8 1234eedd
+SUMMARY passed=178 failed=0

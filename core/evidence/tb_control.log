@@ -1,0 +1,112 @@
+PASS                        R 0 00004001
+PASS                        I 0 00004201
+PASS                     Load 0 000042a0
+PASS                    Store 0 00000b00
+PASS                   Branch 0 00001010
+PASS                      JAL 0 00006048
+PASS                     JALR 0 0000424c
+PASS                      LUI 0 00005a02
+PASS                    AUIPC 0 00005e00
+PASS                      NOP 0 00000000
+PASS                    ecall 0 00000000
+PASS                   ebreak 0 00000000
+PASS                  unknown 0 00000000
+PASS               addi -1024 0 fffffc07
+PASS                     srai 0 fffffffc
+PASS                     link 0 00000044
+PASS                 priority 0 00000044
+PASS                     link 1 00000044
+PASS                 priority 1 00000048
+PASS                     link 2 00000044
+PASS                 priority 2 00000048
+PASS                     link 3 00000044
+PASS                 priority 3 00000048
+PASS                     link 4 00000044
+PASS                 priority 4 0000002a
+PASS                     link 5 00000044
+PASS                 priority 5 0000002a
+PASS                     link 6 00000044
+PASS                 priority 6 0000002a
+PASS                     link 7 00000044
+PASS                 priority 7 0000002a
+PASS                   branch 8 00000000
+PASS                   branch 8 00000001
+PASS                   branch 8 00000000
+PASS                   branch 8 00000000
+PASS                   branch 8 00000001
+PASS                   branch 8 00000000
+PASS                   branch 8 00000000
+PASS                   branch 8 00000001
+PASS                   branch 8 00000000
+PASS                   branch 8 00000000
+PASS                   branch 8 00000000
+PASS                   branch 8 00000000
+PASS                   branch 8 00000000
+PASS                   branch 8 00000000
+PASS                   branch 8 00000000
+PASS                   branch 8 00000000
+PASS                   branch 8 00000000
+PASS                   branch 8 00000001
+PASS                   branch 8 00000000
+PASS                   branch 8 00000000
+PASS                   branch 8 00000000
+PASS                   branch 8 00000001
+PASS                   branch 8 00000001
+PASS                   branch 8 00000000
+PASS                   branch 8 00000000
+PASS                   branch 8 00000000
+PASS                   branch 8 00000000
+PASS                   branch 8 00000000
+PASS                   branch 8 00000000
+PASS                   branch 8 00000000
+PASS                   branch 8 00000000
+PASS                   branch 8 00000000
+PASS                   branch 8 00000001
+PASS                   branch 8 00000000
+PASS                   branch 8 00000000
+PASS                   branch 8 00000000
+PASS                   branch 8 00000000
+PASS                   branch 8 00000001
+PASS                   branch 8 00000000
+PASS                   branch 8 00000001
+PASS                   branch 8 00000000
+PASS                   branch 8 00000000
+PASS                   branch 8 00000000
+PASS                   branch 8 00000000
+PASS                   branch 8 00000000
+PASS                   branch 8 00000000
+PASS                   branch 8 00000000
+PASS                   branch 8 00000000
+PASS                     seed 8 aabbccdd
+PASS                  SB mask 8 00000002
+PASS                   SB bus 8 0000ee00
+PASS                  SB word 8 aabbeedd
+PASS                     seed 8 aabbccdd
+PASS                  SH mask 8 0000000c
+PASS                   SH bus 8 12340000
+PASS                  SH word 8 1234ccdd
+PASS                     seed 8 aabbccdd
+PASS                 no write 8 00000000
+PASS                     load 8 ffffffdd
+PASS                 no write 8 00000000
+PASS                     load 8 000000dd
+PASS                 no write 8 00000000
+PASS                     load 8 ffffaabb
+PASS                 no write 8 00000000
+PASS                     load 8 aabbccdd
+PASS                 no write 8 00000000
+PASS                     load 8 0000aabb
+PASS                 no write 8 00000000
+PASS                     load 8 aabbccdd
+PASS                 no write 8 00000000
+PASS                     load 8 ffffccdd
+PASS                byte mask 0 00000001
+PASS                 byte bus 0 00000080
+PASS                byte mask 1 00000002
+PASS                 byte bus 1 00008100
+PASS                byte mask 2 00000004
+PASS                 byte bus 2 00820000
+PASS                byte mask 3 00000008
+PASS                 byte bus 3 83000000
+PASS                all lanes 4 83828180
+SUMMARY passed=111 failed=0

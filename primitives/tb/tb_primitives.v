@@ -1,0 +1,194 @@
+`timescale 1ns/1ps
+module tb_primitives;
+    reg clk=0, rst=1;
+    always #5 clk = ~clk;
+    integer i, passed=0, failed=0;
+    task check;
+        input [31:0] actual, expected;
+        input [191:0] label;
+        begin
+            if (actual !== expected || ^actual === 1'bx) begin
+                failed = failed+1;
+                $display("FAIL %s %0d got=%h expected=%h",label,i,actual,expected);
+            end else begin
+                passed = passed+1;
+                $display("PASS %s %0d %h",label,i,actual);
+            end
+        end
+    endtask
+    reg [31:0] a,b,instr,addr,wd;
+    reg [3:0] op,strobe;
+    reg [2:0] fmt;
+    reg [4:0] r1,r2,rd;
+    reg we,mw;
+    reg [1:0] sel;
+    wire [31:0] result,sum,imm,q1,q2,pc,word_out,fetch,y2,y4;
+    wire [4:0] small2,small4;
+    alu u_alu(a,b,op,result);
+    regfile rf(clk,rst,we,r1,r2,rd,wd,q1,q2);
+    imm_gen ig(instr,fmt,imm);
+    pc_reg #(.RESET_VECTOR(32'h1000)) p(clk,rst,a,pc);
+    adder add(a,b,sum);
+    mux2 m2(32'd8,32'd9,sel[0],y2);
+    mux4 m4(32'd8,32'd9,32'd10,32'd11,sel,y4);
+    mux2 #(5) s2(5'd8,5'd9,sel[0],small2);
+    mux4 #(5) s4(5'd8,5'd9,5'd10,5'd11,sel,small4);
+    imem #(.DEPTH(6)) rom(addr,fetch);
+    dmem #(.DEPTH(8)) ram(clk,mw,strobe,addr,wd,word_out);
+    task vector;
+        input [3:0] mode;
+        input [31:0] x,y,answer;
+        begin
+            a=x; b=y; op=mode; #2;
+            $display("ALU %0d %h %h %h %h",$time,op,a,b,result);
+            check(result,answer,"alu");
+            i=i+1;
+        end
+    endtask
+    initial begin
+        we=0; mw=0; addr=0; i=0;
+        vector(0,32'h00000001,32'h00000021,32'h00000022);
+        vector(0,32'h80000000,32'h0000001F,32'h8000001F);
+        vector(0,32'hFFFFFFFF,32'h00000001,32'h00000000);
+        vector(0,32'h7FFFFFFF,32'hFFFFFFFF,32'h7FFFFFFE);
+        vector(0,32'h00000000,32'h80000000,32'h80000000);
+        vector(0,32'h80000001,32'h00000004,32'h80000005);
+        vector(1,32'h00000001,32'h00000021,32'hFFFFFFE0);
+        vector(1,32'h80000000,32'h0000001F,32'h7FFFFFE1);
+        vector(1,32'hFFFFFFFF,32'h00000001,32'hFFFFFFFE);
+        vector(1,32'h7FFFFFFF,32'hFFFFFFFF,32'h80000000);
+        vector(1,32'h00000000,32'h80000000,32'h80000000);
+        vector(1,32'h80000001,32'h00000004,32'h7FFFFFFD);
+        vector(2,32'h00000001,32'h00000021,32'h00000001);
+        vector(2,32'h80000000,32'h0000001F,32'h00000000);
+        vector(2,32'hFFFFFFFF,32'h00000001,32'h00000001);
+        vector(2,32'h7FFFFFFF,32'hFFFFFFFF,32'h7FFFFFFF);
+        vector(2,32'h00000000,32'h80000000,32'h00000000);
+        vector(2,32'h80000001,32'h00000004,32'h00000000);
+        vector(3,32'h00000001,32'h00000021,32'h00000021);
+        vector(3,32'h80000000,32'h0000001F,32'h8000001F);
+        vector(3,32'hFFFFFFFF,32'h00000001,32'hFFFFFFFF);
+        vector(3,32'h7FFFFFFF,32'hFFFFFFFF,32'hFFFFFFFF);
+        vector(3,32'h00000000,32'h80000000,32'h80000000);
+        vector(3,32'h80000001,32'h00000004,32'h80000005);
+        vector(4,32'h00000001,32'h00000021,32'h00000020);
+        vector(4,32'h80000000,32'h0000001F,32'h8000001F);
+        vector(4,32'hFFFFFFFF,32'h00000001,32'hFFFFFFFE);
+        vector(4,32'h7FFFFFFF,32'hFFFFFFFF,32'h80000000);
+        vector(4,32'h00000000,32'h80000000,32'h80000000);
+        vector(4,32'h80000001,32'h00000004,32'h80000005);
+        vector(5,32'h00000001,32'h00000021,32'h00000002);
+        vector(5,32'h80000000,32'h0000001F,32'h00000000);
+        vector(5,32'hFFFFFFFF,32'h00000001,32'hFFFFFFFE);
+        vector(5,32'h7FFFFFFF,32'hFFFFFFFF,32'h80000000);
+        vector(5,32'h00000000,32'h80000000,32'h00000000);
+        vector(5,32'h80000001,32'h00000004,32'h00000010);
+        vector(6,32'h00000001,32'h00000021,32'h00000000);
+        vector(6,32'h80000000,32'h0000001F,32'h00000001);
+        vector(6,32'hFFFFFFFF,32'h00000001,32'h7FFFFFFF);
+        vector(6,32'h7FFFFFFF,32'hFFFFFFFF,32'h00000000);
+        vector(6,32'h00000000,32'h80000000,32'h00000000);
+        vector(6,32'h80000001,32'h00000004,32'h08000000);
+        vector(7,32'h00000001,32'h00000021,32'h00000000);
+        vector(7,32'h80000000,32'h0000001F,32'hFFFFFFFF);
+        vector(7,32'hFFFFFFFF,32'h00000001,32'hFFFFFFFF);
+        vector(7,32'h7FFFFFFF,32'hFFFFFFFF,32'h00000000);
+        vector(7,32'h00000000,32'h80000000,32'h00000000);
+        vector(7,32'h80000001,32'h00000004,32'hF8000000);
+        vector(8,32'h00000001,32'h00000021,32'h00000001);
+        vector(8,32'h80000000,32'h0000001F,32'h00000001);
+        vector(8,32'hFFFFFFFF,32'h00000001,32'h00000001);
+        vector(8,32'h7FFFFFFF,32'hFFFFFFFF,32'h00000000);
+        vector(8,32'h00000000,32'h80000000,32'h00000000);
+        vector(8,32'h80000001,32'h00000004,32'h00000001);
+        vector(9,32'h00000001,32'h00000021,32'h00000001);
+        vector(9,32'h80000000,32'h0000001F,32'h00000000);
+        vector(9,32'hFFFFFFFF,32'h00000001,32'h00000000);
+        vector(9,32'h7FFFFFFF,32'hFFFFFFFF,32'h00000001);
+        vector(9,32'h00000000,32'h80000000,32'h00000001);
+        vector(9,32'h80000001,32'h00000004,32'h00000000);
+        vector(10,32'h00000001,32'h00000021,32'h00000021);
+        vector(10,32'h80000000,32'h0000001F,32'h0000001F);
+        vector(10,32'hFFFFFFFF,32'h00000001,32'h00000001);
+        vector(10,32'h7FFFFFFF,32'hFFFFFFFF,32'hFFFFFFFF);
+        vector(10,32'h00000000,32'h80000000,32'h80000000);
+        vector(10,32'h80000001,32'h00000004,32'h00000004);
+        vector(11,32'h00000001,32'h00000021,32'h00000000);
+        vector(11,32'h80000000,32'h0000001F,32'h00000000);
+        vector(11,32'hFFFFFFFF,32'h00000001,32'h00000000);
+        vector(11,32'h7FFFFFFF,32'hFFFFFFFF,32'h00000000);
+        vector(11,32'h00000000,32'h80000000,32'h00000000);
+        vector(11,32'h80000001,32'h00000004,32'h00000000);
+        vector(12,32'h00000001,32'h00000021,32'h00000000);
+        vector(12,32'h80000000,32'h0000001F,32'h00000000);
+        vector(12,32'hFFFFFFFF,32'h00000001,32'h00000000);
+        vector(12,32'h7FFFFFFF,32'hFFFFFFFF,32'h00000000);
+        vector(12,32'h00000000,32'h80000000,32'h00000000);
+        vector(12,32'h80000001,32'h00000004,32'h00000000);
+        vector(13,32'h00000001,32'h00000021,32'h00000000);
+        vector(13,32'h80000000,32'h0000001F,32'h00000000);
+        vector(13,32'hFFFFFFFF,32'h00000001,32'h00000000);
+        vector(13,32'h7FFFFFFF,32'hFFFFFFFF,32'h00000000);
+        vector(13,32'h00000000,32'h80000000,32'h00000000);
+        vector(13,32'h80000001,32'h00000004,32'h00000000);
+        vector(14,32'h00000001,32'h00000021,32'h00000000);
+        vector(14,32'h80000000,32'h0000001F,32'h00000000);
+        vector(14,32'hFFFFFFFF,32'h00000001,32'h00000000);
+        vector(14,32'h7FFFFFFF,32'hFFFFFFFF,32'h00000000);
+        vector(14,32'h00000000,32'h80000000,32'h00000000);
+        vector(14,32'h80000001,32'h00000004,32'h00000000);
+        vector(15,32'h00000001,32'h00000021,32'h00000000);
+        vector(15,32'h80000000,32'h0000001F,32'h00000000);
+        vector(15,32'hFFFFFFFF,32'h00000001,32'h00000000);
+        vector(15,32'h7FFFFFFF,32'hFFFFFFFF,32'h00000000);
+        vector(15,32'h00000000,32'h80000000,32'h00000000);
+        vector(15,32'h80000001,32'h00000004,32'h00000000);
+
+        a=64; b=4; #1; check(sum,68,"pc+4");
+        b=-32; #1; check(sum,32,"pc-32");
+        for(i=0;i<4;i=i+1) begin
+            sel=i; #1;
+            check(y2,8+(i%2),"mux2");
+            check(small2,8+(i%2),"mux2 W5");
+            check(y4,8+i,"mux4");
+            check(small4,8+i,"mux4 W5");
+        end
+        fmt=0; instr=32'hffd00113; #1; check(imm,-3,"I");
+        fmt=1; instr=32'hfe512e23; #1; check(imm,-4,"S");
+        fmt=2; instr=32'hfe008ce3; #1; check(imm,-8,"B");
+        $display("IMM %0d %h %h",$time,instr,imm);
+        fmt=3; instr=32'habcd00b7; #1; check(imm,32'habcd0000,"U");
+        fmt=4; instr=32'hffdff0ef; #1; check(imm,-4,"J");
+        fmt=4; instr=32'h010000ef; #1; check(imm,16,"J+");
+        @(negedge clk); check(pc,4096,"reset vector");
+        for(i=0;i<32;i=i+1) check(rf.regs[i],0,"reset x");
+        rst=0; r1=5; r2=0; rd=5; wd=42; we=1; a=88;
+        #4; check(q1,0,"old x5");
+        $display("RF %0d %h %h %h %h %h",$time,clk,we,rd,wd,q1);
+        #2; check(q1,42,"new x5"); check(pc,88,"PC capture");
+        $display("RF %0d %h %h %h %h %h",$time,clk,we,rd,wd,q1);
+        rd=0; wd=5; r2=5; r1=0;
+        @(posedge clk); #1; check(q1,0,"read x0"); check(rf.regs[0],0,"physical x0");
+        check(q2,42,"second port"); we=0;
+        addr=0; #1; check(fetch,32'h00500093,"fetch"); $display("ROM %0d %h %h %h",$time,addr,fetch,rom.mem[addr]);
+        addr=4; #1; check(fetch,32'h00C00113,"fetch"); $display("ROM %0d %h %h %h",$time,addr,fetch,rom.mem[addr]);
+        addr=8; #1; check(fetch,32'h002081B3,"fetch"); $display("ROM %0d %h %h %h",$time,addr,fetch,rom.mem[addr]);
+        addr=12; #1; check(fetch,32'h40110233,"fetch"); $display("ROM %0d %h %h %h",$time,addr,fetch,rom.mem[addr]);
+        addr=16; #1; check(fetch,32'h0041A2B3,"fetch"); $display("ROM %0d %h %h %h",$time,addr,fetch,rom.mem[addr]);
+        addr=20; #1; check(fetch,32'hFE0008E3,"fetch"); $display("ROM %0d %h %h %h",$time,addr,fetch,rom.mem[addr]);
+
+        addr=2; #1; check(fetch,32'h00500093,"aliased PC");
+        for(i=0;i<8;i=i+1) begin addr=4*i; #1; check(word_out,0,"clear word"); end
+        @(negedge clk); addr=4; mw=1; wd=32'haabbccdd; strobe=15;
+        @(negedge clk); check(word_out,wd,"SW");
+        addr=5; wd=32'h0000ee00; strobe=2;
+        @(negedge clk); check(word_out,32'haabbeedd,"SB lane 1");
+        addr=6; wd=32'h12340000; strobe=12;
+        @(negedge clk); check(word_out,32'h1234eedd,"SH high");
+        mw=0; wd=0; strobe=15;
+        @(negedge clk); check(word_out,32'h1234eedd,"disabled");
+        $display("SUMMARY passed=%0d failed=%0d",passed,failed);
+        if (failed) $fatal(1,"Mismatch");
+        $finish;
+    end
+endmodule

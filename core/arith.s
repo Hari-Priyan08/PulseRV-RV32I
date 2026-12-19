@@ -1,0 +1,14 @@
+addi x1,x0,15
+addi x2,x0,-3
+add x3,x1,x2
+sub x4,x1,x2
+and x5,x1,x2
+or x6,x1,x2
+xor x7,x1,x2
+slt x8,x2,x1
+sltu x9,x2,x1
+slli x10,x1,4
+srli x11,x2,4
+srai x12,x2,4
+andi x13,x1,7
+addi x0,x0,99
