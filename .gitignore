@@ -1,0 +1,11 @@
+**/results/
+**/project/
+**/xsim.dir/
+**/.Xil/
+*.jou
+*.wdb
+*.pb
+*.log
+!**/evidence/*.log
+__pycache__/
+/core/rv32i.vcd
