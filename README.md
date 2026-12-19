@@ -1,6 +1,6 @@
-![PulseRV — single-cycle RISC-V in Verilog](docs/pulse.svg)
+![PulseRV — single-cycle RV32I in Verilog](docs/pulse.svg)
 
-# PulseRV · A single-cycle RISC-V processor
+# PulseRV — A Single-Cycle RV32I Processor
 
 What happens when a branch skips three instructions? In this design you can follow the decision from [assembly](core/trace.s) through the [branch comparator](core/rtl/branch_unit.v) to the [next PC](core/rtl/next_pc.v), then check the actual simulation trace.
 
