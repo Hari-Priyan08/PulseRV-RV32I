@@ -6,6 +6,36 @@ What happens when a branch skips three instructions? In this design you can foll
 
 **[Explore the core](core/rtl/rv32i_core.v) · [Run the tests](#run-the-tests) · [Browse waveforms](core/evidence)**
 
+## Inside the core
+
+```mermaid
+flowchart TD
+  PC[Program counter] --> ROM[Instruction memory]
+  ROM --> DEC[Decode and control]
+  ROM --> RF[Register file]
+  ROM --> IMM[Immediate generator]
+  RF --> MUX[Operand selection]
+  PC --> MUX
+  IMM --> MUX
+  DEC -.-> MUX
+  MUX --> ALU[ALU]
+  ALU -->|Address| LSU[Load and store unit]
+  RF -->|Store data| LSU
+  LSU <-->|Data and byte lanes| RAM[Data memory]
+  LSU -->|Load| WB[Writeback mux]
+  ALU -->|Result| WB
+  RF --> CMP[Branch comparator]
+  CMP --> NEXT[Next PC]
+  IMM --> NEXT
+  RF -->|JALR base| NEXT
+  PC --> NEXT
+  NEXT -->|PC + 4| WB
+  NEXT --> PC
+  WB -->|rd| RF
+  classDef accent fill:#0c3541,stroke:#57e6c0,color:#ffffff
+  class PC,ALU,WB,NEXT accent
+```
+
 ## One branch, three skipped writes
 
 ![Sampled memory controls and program counter from the trace test](docs/trace.svg)
